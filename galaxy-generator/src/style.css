@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+}
+
+.gui {
+  position: absolute;
+  right: 0;
+}
+
+.gui #speed {
+  width: 80px;
+}
