@@ -130,24 +130,24 @@ export default class MovementController extends THREE.Object3D {
     return result;
   };
 
-  private getRandomColor() {
-    var letters = "0123456789ABCDEF";
-    var color = "#";
-    for (var i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
-  };
+  // private getRandomColor() {
+  //   var letters = "0123456789ABCDEF";
+  //   var color = "#";
+  //   for (var i = 0; i < 6; i++) {
+  //     color += letters[Math.floor(Math.random() * 16)];
+  //   }
+  //   return color;
+  // };
 
-  private lessRandomColor(i: number) {
-    if (i === -1) {
-      return "red";
-    } else if (i === 1) {
-      return "blue";
-    } else {
-      return "green";
-    }
-  };
+  // private lessRandomColor(i: number) {
+  //   if (i === -1) {
+  //     return "red";
+  //   } else if (i === 1) {
+  //     return "blue";
+  //   } else {
+  //     return "green";
+  //   }
+  // };
 
   turnSide(
     sidePosition: number,

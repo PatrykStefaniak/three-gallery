@@ -5,9 +5,9 @@ import Sun from "./entities/Sun";
 import Planets from "./entities/Planets";
 
 export function mount(container: HTMLElement) {
-  const configurable = {
-    orbitingSpeed: 1,
-  };
+  // const configurable = {
+  //   orbitingSpeed: 1,
+  // };
 
   const scene = new THREE.Scene();
 
@@ -55,10 +55,10 @@ export function mount(container: HTMLElement) {
     planets.update(elapsed);
   });
 
-  container.querySelector("#speed")?.addEventListener("change", (value) => {
-    configurable.orbitingSpeed = value;
-    console.log(value);
-  });
+  // container.querySelector("#speed")?.addEventListener("change", (value) => {
+  //   configurable.orbitingSpeed = value;
+  //   console.log(value);
+  // });
 
   const observer = addResizeObserver(container, renderer, camera);
 

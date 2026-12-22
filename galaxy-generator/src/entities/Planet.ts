@@ -63,9 +63,9 @@ export default class Planet extends THREE.Group {
     this.planet.position.z = -Math.sin(elapsed / orbitingSpeed) * distanceFromSun;
   }
 
-  private getOrbittingPattern() {
+  // private getOrbittingPattern() {
 
-  }
+  // }
 
   private addRandomAddons() {
     let r = Math.random();
