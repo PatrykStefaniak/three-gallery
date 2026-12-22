@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Background from "./background";
 
@@ -105,6 +105,24 @@ function ThreeGallery() {
     });
   };
 
+  useEffect(() => {
+    if (hideProject) {
+      return;
+    }
+
+    const escListener = (e: KeyboardEvent) => {
+      if (e.code === "Escape") {
+        closeProject();
+      }
+    }
+
+    window.addEventListener("keyup", escListener)
+
+    return () => {
+      window.removeEventListener("keyup", escListener)
+    }
+  }, [hideProject])
+
   return (
     <div id="app">
       <Background />
@@ -140,9 +158,25 @@ function ThreeGallery() {
         </div>
       </div>
       <div className={`project ${hideProject ? "hidden" : ""}`}>
-        <button onClick={closeProject} className="close-project-button">
-          X
-        </button>
+        <div className="project-toolbar">
+          <div className="project-toolbar-left">
+            <button onClick={closeProject}>
+              <img src="/arrow-left.svg" />
+              Back to projects
+            </button>
+          </div>
+          <div className="project-toolbar-middle light-text">
+            PATRYK N STEFANIAK / EXPERIMENT 01
+          </div>
+          <div className="project-toolbar-right">
+            <div className="project-toolbar-esc">
+              ESC
+            </div>
+            <button onClick={closeProject} className="close-project-button">
+              <img src="/x.svg" />
+            </button>
+          </div>
+        </div>
       </div>
       <div
         ref={animationContainerRef}
