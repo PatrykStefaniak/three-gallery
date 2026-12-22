@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { getRandomBelowX, getRandomFromRange } from "../utils/common";
-import planetFragment from "../shaders/planets.frag";
-import planetVert from "../shaders/planets.vert";
+import planetFragment from "../shaders/planets.frag?raw";
+import planetVert from "../shaders/planets.vert?raw";
 
 export default class Planet extends THREE.Group {
   private planetColors = [
@@ -88,7 +88,7 @@ export default class Planet extends THREE.Group {
   private getRandomPlanetMaterial() {
     let r = Math.random();
 
-    if (r > 1) {
+    if (r > 0) {
       return new THREE.MeshStandardMaterial({
         color: this.planetColors[getRandomBelowX(this.planetColors.length)],
       });

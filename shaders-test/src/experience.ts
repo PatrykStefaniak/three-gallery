@@ -52,7 +52,7 @@ export function mount(container: HTMLElement) {
   scene.add(torus);
   const timer = new THREE.Timer();
 
-  const observer = addResizeObserver(container, renderer, camera);
+  const observer = addResizeObserver(container, renderer, composer, camera);
 
   renderer.setAnimationLoop(() => {
     timer.update();
@@ -81,6 +81,7 @@ export function mount(container: HTMLElement) {
 function addResizeObserver(
   container: HTMLElement,
   renderer: THREE.WebGLRenderer,
+  composer: EffectComposer,
   camera: THREE.PerspectiveCamera,
 ) {
   const resize = () => {
@@ -91,6 +92,7 @@ function addResizeObserver(
     }
 
     renderer.setSize(clientWidth, clientHeight);
+    composer.setSize(clientWidth, clientHeight);
 
     camera.aspect = clientWidth / clientHeight;
     camera.updateProjectionMatrix();

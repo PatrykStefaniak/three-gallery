@@ -42,7 +42,7 @@ export function mount(container: HTMLElement) {
   scene.add(rubiksCube);
 
   rubiksCube.addControlListeners();
-  // rubiksCube.startRandomRotation();
+  rubiksCube.startRandomRotation();
   rubiksCube.initClassicRubiksCube();
   rubiksCube.setSmoothTurns(true);
 
