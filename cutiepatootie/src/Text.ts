@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import fontUrl from "./assets/Nanum Pen_Regular.json?url";
 
 export default class Text extends THREE.Object3D {
   private readonly basePosition = new THREE.Vector3();
@@ -35,7 +36,7 @@ export default class Text extends THREE.Object3D {
       bevelSize: .02,
     };
 
-    loader.load('/Nanum Pen_Regular.json', (font) => {
+    loader.load(fontUrl, (font) => {
       const topText = new TextGeometry('Happy 빼빼로 day to my', {
         font,
         ...config,
