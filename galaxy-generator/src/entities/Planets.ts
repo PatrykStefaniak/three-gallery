@@ -9,7 +9,7 @@ export default class Planets extends THREE.Object3D {
 
     let prevPlanetDistance = 0;
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 1; i <= 10; i++) {
       const planet = new Planet();
 
       let minDistance: number;
@@ -25,8 +25,8 @@ export default class Planets extends THREE.Object3D {
       const distance =
         Math.random() * (maxDistance - minDistance) + minDistance;
 
-      planet.userData.orbitingSpeed = (Math.random() * (60 - 40) + 40) * i;
-      planet.userData.distanceFromSun = distance;
+      planet.setOrbitingSpeed((Math.random() * (60 - 40) + 40) * i);
+      planet.setDistanceFromSun(distance);
       prevPlanetDistance = distance;
 
       this.planets.add(planet);

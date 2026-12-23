@@ -27,8 +27,10 @@ export default class Planet extends THREE.Group {
     "#FD79A8",
   ];
 
-  planet;
-  orbittingPath;
+  private planetGroup = new THREE.Group();
+  private distanceFromSun: number | undefined;
+  private orbitingSpeed: number | undefined;
+  private orbittingPath: THREE.Mesh | undefined;
 
   constructor() {
     super();
@@ -38,29 +40,47 @@ export default class Planet extends THREE.Group {
       this.getRandomPlanetMaterial(),
     );
 
-    const orbittingPath = new THREE.Mesh(
-      new THREE.RingGeometry(),
-      new THREE.MeshBasicMaterial()
-    );
-    orbittingPath.position.setScalar(0);
-    this.add(orbittingPath);
-
     this.userData.planetSize = planet.geometry.parameters.radius * 2;
-
-    this.add(planet);
 
     this.addRandomAddons();
 
-    this.planet = planet;
-    this.orbittingPath = orbittingPath;
+    this.planetGroup.add(planet);
+    this.add(this.planetGroup);
   }
 
   update(elapsed: number) {
-    const distanceFromSun = this.userData.distanceFromSun;
-    const orbitingSpeed = this.userData.orbitingSpeed / 5;
+    const distanceFromSun = this.distanceFromSun;
+    let orbitingSpeed = this.orbitingSpeed;
 
-    this.planet.position.x = Math.cos(elapsed / orbitingSpeed) * distanceFromSun;
-    this.planet.position.z = -Math.sin(elapsed / orbitingSpeed) * distanceFromSun;
+    if (!orbitingSpeed || !distanceFromSun) {
+      return;
+    }
+
+    orbitingSpeed /= 5;
+
+    this.planetGroup.position.x = Math.cos(elapsed / orbitingSpeed) * distanceFromSun;
+    this.planetGroup.position.z = -Math.sin(elapsed / orbitingSpeed) * distanceFromSun;
+  }
+
+  setDistanceFromSun(distance: number) {
+    this.distanceFromSun = distance;
+
+    const orbittingPath = new THREE.Mesh(
+      new THREE.RingGeometry(distance, distance + .03, 128),
+      new THREE.MeshBasicMaterial({
+        side: THREE.DoubleSide,
+        color: "#5e5e5e"
+      })
+    );
+    orbittingPath.position.setScalar(0);
+    orbittingPath.rotateX(Math.PI / 2)
+
+    this.add(orbittingPath);
+    this.orbittingPath = orbittingPath;
+  }
+
+  setOrbitingSpeed(speed: number) {
+    this.orbitingSpeed = speed;
   }
 
   // private getOrbittingPattern() {
@@ -81,7 +101,7 @@ export default class Planet extends THREE.Group {
 
       t.rotation.x += 5;
 
-      this.add(t);
+      this.planetGroup.add(t);
     }
   }
 
