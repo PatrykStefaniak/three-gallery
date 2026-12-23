@@ -24,21 +24,28 @@ const projects: Project[] = [
     title: "Rubik's Cube",
     description: "Exploring quaternion rotations.",
     thumbnail: "/thumbnails/image.png",
-    load: () => import("../rubiks-cube/src/experience"),
+    load: () => import("../rubiks-cube/src/app"),
   },
   {
     id: "galaxy",
     title: "Galaxy Generator",
-    description: "Procedural particle generation.",
+    description: "Random galaxy generator.",
     thumbnail: "/thumbnails/image.png",
-    load: () => import("../galaxy-generator/src/experience"),
+    load: () => import("../galaxy-generator/src/app"),
   },
   {
     id: "shaders",
     title: "Shaders",
     description: "Experiments with GLSL.",
     thumbnail: "/thumbnails/image.png",
-    load: () => import("../shaders-test/src/experience"),
+    load: () => import("../shaders-test/src/app"),
+  },
+  {
+    id: "cutiepatootie",
+    title: "Pepero day special",
+    description: "A little infinite waterfall experiment for pepero day.",
+    thumbnail: "/thumbnails/image.png",
+    load: () => import("../cutiepatootie/src/app"),
   },
 ];
 
