@@ -1,3 +1,3 @@
-import { mount } from "./experience";
+import { mount } from "./app";
 
 mount(document.querySelector<HTMLElement>("#app")!);
