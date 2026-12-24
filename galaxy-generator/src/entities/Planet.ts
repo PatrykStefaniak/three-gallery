@@ -75,8 +75,8 @@ export default class Planet extends THREE.Group {
     orbittingPath.position.setScalar(0);
     orbittingPath.rotateX(Math.PI / 2)
 
-    this.add(orbittingPath);
     this.orbittingPath = orbittingPath;
+    this.add(this.orbittingPath);
   }
 
   setOrbitingSpeed(speed: number) {
