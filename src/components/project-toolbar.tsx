@@ -1,3 +1,5 @@
+import "./project-toolbar.css";
+
 type ProjectToolbarProps = {
   closeProject: () => void;
 };

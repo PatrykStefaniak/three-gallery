@@ -1,4 +1,5 @@
 import type { OpenProjectsFn, Project } from "../types";
+import "./gallery-list.css";
 
 type GalleryListProps = {
   openProject: OpenProjectsFn;

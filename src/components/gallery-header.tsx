@@ -1,8 +1,19 @@
+import "./gallery-header.css";
+
 export function GalleryHeader() {
   return (
     <section className="gallery-title-section">
       <div>
-        <div></div>
+        <div>some cool thingy<canvas></canvas></div>
+        <div>
+          <div>Patryk Norbert Stefaniak</div>
+          <div>Creative developer</div>
+        </div>
+        <div style={{ flex: 1 }}></div>
+        <div>
+          <div>Experiments (4)</div>
+          <div>About</div>
+        </div>
       </div>
       <h1>
         Ideas made <span>real.</span>

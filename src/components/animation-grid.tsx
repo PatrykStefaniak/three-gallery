@@ -1,3 +1,5 @@
+import "./animation-grid.css";
+
 const GRID_SIZE = new Array(12).fill(null);
 
 export function AnimationGrid() {

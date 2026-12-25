@@ -1,0 +1,42 @@
+.animation-container {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(12, 1fr);
+}
+
+.project-list-show > div {
+  background: #2b2b2b;
+  box-shadow: 0 0 0 1px #2b2b2b;
+  animation: show-animation 0.4s linear forwards;
+  animation-delay: calc(
+    (var(--x) + var(--y)) * 50ms
+  );
+}
+
+.project-list-hide > div {
+  background: transparent;
+  animation: hide-animation 0.4s linear forwards;
+  animation-delay: calc(
+    (22 - (var(--x) + var(--y))) * 50ms
+  );
+}
+
+@keyframes show-animation {
+  from { transform: scale(1); }
+  to   { transform: scale(0); }
+}
+
+@keyframes hide-animation {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+    background: #2b2b2b;
+    box-shadow: 0 0 0 1px #2b2b2b;
+  }
+}
