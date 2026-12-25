@@ -2,10 +2,10 @@ import "./about-modal.css";
 
 type AboutModalProps = {
   showAbout: boolean;
-  closeModal: () => void
-}
+  closeModal: () => void;
+};
 
-export function AboutModal({showAbout, closeModal}: AboutModalProps) {
+export function AboutModal({ showAbout, closeModal }: AboutModalProps) {
   return (
     <div className={`about-modal-overlay ${showAbout ? "" : "hidden"}`}>
       <div className="about-modal">
