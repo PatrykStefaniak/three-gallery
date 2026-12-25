@@ -5,6 +5,7 @@ html {
 
 body {
   margin: 0;
+  scrollbar-gutter: stable;
 }
 
 #app {
@@ -14,8 +15,6 @@ body {
   height: 100%;
   width: 100%;
   color: white;
-  /* background: radial-gradient(at 80% 20%, #0044ff9f, transparent 40%), radial-gradient(at 20% 60%, #007c809d, transparent 70%); */
-  /* background-color: black; */
 }
 
 .hidden {
@@ -33,4 +32,8 @@ body {
 
 .light-text {
   color: #8b8c90;
+}
+
+.disable-page {
+  overflow: hidden;
 }

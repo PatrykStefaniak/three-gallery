@@ -1,0 +1,36 @@
+.about-modal-overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background-color: #050709a6;
+}
+
+.about-modal {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  height: 250px;
+  margin: auto;
+  gap: 12px;
+  background-color: #0b1014;
+  padding: 20px;
+}
+
+.about-modal-close-container {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.about-modal-person {
+  letter-spacing: 1.7px;
+  font-size: 12px;
+}
+
+.about-modal-name {
+  letter-spacing: -1px;
+  font-size: 30px;
+}
+
+.about-modal-description {
+  font-size: 13px;
+}

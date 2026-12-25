@@ -6,6 +6,7 @@ import type { OpenProjectsFn, Project, ProjectDestroy } from "./types";
 import { GalleryList } from "./components/gallery-list";
 import { ProjectToolbar } from "./components/project-toolbar";
 import { AnimationGrid } from "./components/animation-grid";
+import { AboutModal } from "./components/about-modal";
 
 function ThreeGallery() {
   const [hideProject, setHideExperience] = useState(true);
@@ -13,6 +14,7 @@ function ThreeGallery() {
   const [doShowAnimation, setDoShowAnimation] = useState(true);
   const [active, setActive] = useState<null | ProjectDestroy>();
   const animationContainerRef = useRef<HTMLDivElement | null>(null);
+  const [showAbout, setShowAbout] = useState(false);
 
   const openProject: OpenProjectsFn = useCallback(async (project: Project) => {
     const { mount } = await project.load();
@@ -86,11 +88,17 @@ function ThreeGallery() {
     };
   }, [hideProject]);
 
+  useEffect(() => {
+    showAbout
+      ? document.body.classList.add("disable-page")
+      : document.body.classList.remove("disable-page");
+  }, [showAbout]);
+
   return (
     <div id="app">
       <Background />
       <div className={`gallery ${hideGallery ? "hidden" : ""}`}>
-        <GalleryHeader />
+        <GalleryHeader onAboutClick={() => {setShowAbout(true)}} />
         <GalleryList openProject={openProject} />
       </div>
       <div className={`project ${hideProject ? "hidden" : ""}`}>
@@ -102,6 +110,12 @@ function ThreeGallery() {
       >
         <AnimationGrid />
       </div>
+      <AboutModal
+        showAbout={showAbout}
+        closeModal={() => {
+          setShowAbout(false);
+        }}
+      />
     </div>
   );
 }

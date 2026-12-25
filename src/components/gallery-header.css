@@ -24,6 +24,18 @@
 
 .gallery-toolbar {
   display: flex;
+  gap: 20px;
+}
+
+.gallery-toolbar-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gallery-toolbar-knot {
+  width: 70px;
+  height: 70px;
 }
 
 .galley-separator {
@@ -33,25 +45,32 @@
   margin: 0 auto;
 }
 
-.gallery-toolbar-knot {
-  width: 50px;
-  height: 50px;
-}
-
 .gallery-toolbar-sub-text {
   font-size: 12px;
 }
 
 .gallery-toolbar-buttons {
   display: flex;
-  gap: 30px;
+  gap: 10px;
+  align-items: center;
 }
 
 .gallery-toolbar-buttons button {
   background: none;
   color: white;
   border: none;
-  border-radius: 20px;
+  cursor: pointer;
+  height: 40px;
+  padding: 0 20px;
+}
+
+.gallery-toolbar-buttons button:hover {
+  background-color: #202c38;
+}
+
+.gallery-toolbar-buttons span {
+  font-size: 11px;
+  margin-left: 14px;
 }
 
 .gallery-description {
