@@ -1,0 +1,73 @@
+.gallery-title-section {
+  padding: 0 40px 40px 40px;
+}
+
+.gallery-title-section:after {
+  padding-top: 40px;
+  content: "";
+  width: 95%;
+  display: block;
+  margin: 0 auto;
+  border-bottom: 1px solid #8b8c90;
+}
+
+.gallery-title-section h1 {
+  font-size: 118px;
+  margin: 40px 0;
+}
+
+.gallery-title-section h1 span {
+  color: 	#00E5F5;
+  font-style: italic;
+  font-family: "Instrument Serif", serif;
+}
+
+.gallery-toolbar {
+  display: flex;
+}
+
+.galley-separator {
+  border-bottom: 1px solid #8b8c90;
+  padding-bottom: 20px;
+  width: 95%;
+  margin: 0 auto;
+}
+
+.gallery-toolbar-knot {
+  width: 50px;
+  height: 50px;
+}
+
+.gallery-toolbar-sub-text {
+  font-size: 12px;
+}
+
+.gallery-toolbar-buttons {
+  display: flex;
+  gap: 30px;
+}
+
+.gallery-toolbar-buttons button {
+  background: none;
+  color: white;
+  border: none;
+  border-radius: 20px;
+}
+
+.gallery-description {
+  display: flex;
+  flex-direction: row;
+}
+
+.gallery-description p {
+  flex: 1;
+}
+
+.gallery-description-left {
+  font-size: 13px;
+}
+
+.gallery-description-right {
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}

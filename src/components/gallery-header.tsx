@@ -1,20 +1,34 @@
+import { useEffect, useRef } from "react";
 import "./gallery-header.css";
 
 export function GalleryHeader() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (!canvasRef.current) {
+      return;
+    }
+  }, []);
+
   return (
     <section className="gallery-title-section">
-      <div>
-        <div>some cool thingy<canvas></canvas></div>
+      <div className="gallery-toolbar">
+        <div>
+          <canvas className="gallery-toolbar-knot" ref={canvasRef}></canvas>
+        </div>
         <div>
           <div>Patryk Norbert Stefaniak</div>
-          <div>Creative developer</div>
+          <div className="light-text gallery-toolbar-sub-text">
+            Creative developer
+          </div>
         </div>
         <div style={{ flex: 1 }}></div>
-        <div>
-          <div>Experiments (4)</div>
-          <div>About</div>
+        <div className="gallery-toolbar-buttons">
+          <button>Experiments (4)</button>
+          <button>About</button>
         </div>
       </div>
+      <div className="galley-separator"></div>
       <h1>
         Ideas made <span>real.</span>
       </h1>
